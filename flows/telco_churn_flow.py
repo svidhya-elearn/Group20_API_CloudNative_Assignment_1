@@ -147,6 +147,32 @@ EDA charts are saved locally. Only the pipeline summary and numeric correlation 
     ax.set_title("Categorical association – Cramér's V"); fig.tight_layout()
     save_chart(fig, "categorical_association_heatmap.png")
 
+    # Publish all four existing EDA chart files to Prefect Cloud
+    import base64
+
+    chart_files = [
+        ("Customer churn and tenure distribution", "univariate_analysis.png"),
+        ("Monthly charges and contract type vs churn", "bivariate_analysis.png"),
+        ("Numeric feature correlation heatmap", "numeric_correlation_heatmap.png"),
+        ("Categorical association heatmap", "categorical_association_heatmap.png"),
+    ]
+
+    chart_sections = ["# Group20 – Telco Customer Churn EDA Charts"]
+
+    for title, filename in chart_files:
+        image_path = OUTPUT_DIR / filename
+        encoded_image = base64.b64encode(image_path.read_bytes()).decode("ascii")
+        chart_sections.append(
+            f"## {title}\n\n"
+            f"![{title}](data:image/png;base64,{encoded_image})"
+        )
+
+    prefect_artifacts.create_markdown_artifact(
+        markdown="\n\n".join(chart_sections),
+        key="group20-telco-churn-eda-charts",
+        description="Group20 Telco Customer Churn EDA visualisations"
+    )
+
     logger.info("EDA charts saved locally; Prefect Cloud artifacts published: pipeline summary and numeric correlation table")
     return summary
 
