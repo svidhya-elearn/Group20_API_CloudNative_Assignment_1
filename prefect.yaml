@@ -1,0 +1,19 @@
+
+name: group20-telco-churn
+
+pull:
+  - prefect.deployments.steps.git_clone:
+      repository: "https://github.com/svidhya-elearn/Group20_API_CloudNative_Assignment_1.git"
+      branch: "main"
+
+deployments:
+  - name: group20-telco-churn-every-2-minutes
+    entrypoint: flows/telco_churn_flow.py:telco_churn_flow
+
+    work_pool:
+      name: REPLACE_WITH_YOUR_WORK_POOL_NAME
+
+    schedules:
+      - cron: "*/2 * * * *"
+        timezone: "Asia/Kolkata"
+        active: true
