@@ -57,8 +57,18 @@ def prefect_preprocess_task():
         std = data[col].std(ddof=0)
         data[col + "_scaled"] = (data[col] - data[col].mean()) / (std if std else 1)
     quality = missing_before.join(data.isna().sum().rename("missing_after"), how="outer").fillna(0).astype(int)
+    BASE_DIR = Path(__file__).resolve().parent.parent
+    OUTPUT_DIR = BASE_DIR / "outputs"
+
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+    print("BASE_DIR:", BASE_DIR)
+    print("OUTPUT_DIR:", OUTPUT_DIR)
+    print("OUTPUT_DIR exists:", OUTPUT_DIR.exists())
+
     data.to_csv(OUTPUT_DIR / "processed_telco_churn.csv", index=False)
+
+    print("CSV created:", (OUTPUT_DIR / "processed_telco_churn.csv").exists())
     quality.to_csv(OUTPUT_DIR / "data_quality_report.csv")
     result = {"rows": int(len(data)), "columns": int(data.shape[1]), "missing_values_after": int(data.isna().sum().sum())}
     logger.info("Preprocessing completed: %s rows, %s columns", result["rows"], result["columns"])
