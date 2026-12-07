@@ -18,4 +18,7 @@ deployments:
     work_pool:
       name: Group20_telcco_workpool
 
-    schedules: []
+    schedules:
+      - cron: "*/2 * * * *"
+        timezone: "Asia/Kolkata"
+        active: true
