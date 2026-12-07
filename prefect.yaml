@@ -16,7 +16,7 @@ deployments:
     entrypoint: flows/telco_churn_flow.py:telco_churn_flow
 
     work_pool:
-      name: group20-telco-churn-pool
+      name: Group20_telcco_workpool
 
     schedules:
       - cron: "*/2 * * * *"
