@@ -1,0 +1,131 @@
+{
+	"info": {
+		"_postman_id": "f9c4bd71-2e1d-4d7b-98b1-b03c2b5a50a6",
+		"name": "API Cloud Native",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "3631397",
+		"_collection_link": "https://vidhyasadasivams-team.postman.co/workspace/vidhyasadasivam's-Team's-Worksp~ddf494bf-72d4-45e6-8b3e-3b3cb589d961/collection/3631397-f9c4bd71-2e1d-4d7b-98b1-b03c2b5a50a6?action=share&source=collection_link&creator=3631397"
+	},
+	"item": [
+		{
+			"name": "List flow",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "pnu_DELNpUl75lJLK0ntWISh1mGwc5hQcN0m129u",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"limit\": 5}"
+				},
+				"url": {
+					"raw": "https://api.prefect.cloud/api/accounts/aa0806b8-71bb-4f6f-a16c-73e9301b3251/workspaces/8bf0617f-4703-4bc1-800f-c35d07cc1dfd/flows/filter",
+					"protocol": "https",
+					"host": [
+						"api",
+						"prefect",
+						"cloud"
+					],
+					"path": [
+						"api",
+						"accounts",
+						"aa0806b8-71bb-4f6f-a16c-73e9301b3251",
+						"workspaces",
+						"8bf0617f-4703-4bc1-800f-c35d07cc1dfd",
+						"flows",
+						"filter"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "List Deployments",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "pnu_mnpXmdmYIVemUjR85Wb6fCaShExoyV0Y8tGa",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"limit\": 5}"
+				},
+				"url": {
+					"raw": "https://api.prefect.cloud/api/accounts/aa0806b8-71bb-4f6f-a16c-73e9301b3251/workspaces/8bf0617f-4703-4bc1-800f-c35d07cc1dfd/deployments/filter",
+					"protocol": "https",
+					"host": [
+						"api",
+						"prefect",
+						"cloud"
+					],
+					"path": [
+						"api",
+						"accounts",
+						"aa0806b8-71bb-4f6f-a16c-73e9301b3251",
+						"workspaces",
+						"8bf0617f-4703-4bc1-800f-c35d07cc1dfd",
+						"deployments",
+						"filter"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "List Recent Flow Runs",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "pnu_DELNpUl75lJLK0ntWISh1mGwc5hQcN0m129u",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"limit\": 5}"
+				},
+				"url": {
+					"raw": "https://api.prefect.cloud/api/accounts/aa0806b8-71bb-4f6f-a16c-73e9301b3251/workspaces/8bf0617f-4703-4bc1-800f-c35d07cc1dfd/flows/filter",
+					"protocol": "https",
+					"host": [
+						"api",
+						"prefect",
+						"cloud"
+					],
+					"path": [
+						"api",
+						"accounts",
+						"aa0806b8-71bb-4f6f-a16c-73e9301b3251",
+						"workspaces",
+						"8bf0617f-4703-4bc1-800f-c35d07cc1dfd",
+						"flows",
+						"filter"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
